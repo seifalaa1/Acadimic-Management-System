@@ -1,0 +1,10 @@
+node_modules/
+.env
+
+Classroom-Frontend/node_modules/
+Classroom-Frontend/dist/
+
+*.log
+
+.DS_Store
+Thumbs.db

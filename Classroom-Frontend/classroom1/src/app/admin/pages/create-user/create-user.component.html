@@ -1,0 +1,94 @@
+<div class="admin-card">
+  <h3 class="card-title">Add New User</h3>
+
+  <form [formGroup]="form" (ngSubmit)="handleSubmit()">
+    <div class="row">
+      <div class="col-md-6">
+        <label class="form-label">First Name <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" formControlName="firstname" name="firstname"  placeholder="Enter first name">
+        <span class="text-danger" *ngIf="form.controls.firstname.invalid && isSubmited">
+            First Name Is required
+        </span>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Last Name <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" formControlName="lastname" name="lastname"  placeholder="Enter last name">
+        <div class="text-danger" *ngIf="form.controls.lastname.invalid && isSubmited">
+          Last Name Is required
+      </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <label class="form-label">Email <span class="text-danger">*</span></label>
+        <input type="email" class="form-control" formControlName="email" name="email"  placeholder="Enter email">
+        <div class="text-danger" *ngIf="form.controls.email.invalid && isSubmited">
+          <div *ngIf="form.controls.email.errors?.['required']">Email Is required</div>
+          <div *ngIf="form.controls.email.errors?.['email']">Invalid Email</div>
+      </div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Role <span class="text-danger">*</span></label>
+        <select class="form-control" formControlName="role" name="role">
+          <option value=""disabled>Select Role</option>
+          <option value="student" >Student</option>
+          <option value="professor">Professor</option>
+          <option value="admin">Admin</option>
+        </select>
+        <div class="text-danger" *ngIf="form.controls.role.invalid && isSubmited">
+          Role Is required
+      </div>
+      </div>
+    </div>
+
+    <div class="row" *ngIf="depVis && depYearVis">
+      <div class="col-md-6" *ngIf="GPAVis">
+        <label class="form-label">GPA</label>
+        <input type="text" class="form-control" formControlName="GPA" name="GPA"  placeholder="Enter GPA">
+        <div class="text-danger" *ngIf="form.controls.GPA.invalid && isSubmited">
+          GPA Is required
+        </div>
+      </div>
+      <div class="col-md-6" >
+        <label class="form-label">Department</label>
+        <select formControlName="dep" name="dep" class="form-control" >
+          <option disabled>Select Department</option>
+          <option value="cs">CS</option>
+          <option value="is">IS</option>
+          <option value="it">IT</option>
+        </select>
+        <div class="text-danger" *ngIf="form.controls.dep.invalid && isSubmited">
+          Department Is required
+      </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6" *ngIf="yearVis">
+        <label class="form-label">Select Year</label>
+        <select class="form-control" formControlName="year" name="year" >
+          <option disabled style="height: 70%;">Select Year</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+
+        <div class="text-danger" *ngIf="form.controls.year.invalid && isSubmited">
+          Year Is required
+      </div>
+      </div>
+      <div class="col-md-6" *ngIf="pasVis">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" formControlName="password" name="password" placeholder="Enter Password">
+        <div class="text-danger" *ngIf="form.controls.password.invalid && isSubmited">
+          <div *ngIf="form.controls.password.errors?.['required']">Password is required</div>
+          <div *ngIf="form.controls.password.errors?.['minlength']">Password must be at least 8 characters</div>
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit">Add User</button>
+  </form>
+</div>

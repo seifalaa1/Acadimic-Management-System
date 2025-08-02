@@ -1,0 +1,73 @@
+:host{
+  background-color: #f8fbfe;
+display: block;
+height: 200vh;
+}
+.members-section {
+    background-color: #e8f4fc;
+    border-radius: 12px;
+    border: 1px solid #d6eaf8;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    position: absolute;
+    left: 2%;
+    width: 70%;
+    margin-top: 4%;
+}
+.members-section h3 {
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #2980b9;
+    font-size: 1.3rem;
+}
+.search-bar {
+    margin-bottom: 25px;
+    border-radius: 20px;
+    padding: 8px 16px;
+    border: 1px solid #3498db;
+    background-color: #f8fbfe;
+    font-size: 0.95rem;
+}
+.member-item {
+    background-color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border-left: 4px solid #3498db;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+
+  .member-item:hover {
+    transform: translateY(-1px);
+  }
+
+  .member-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+    color: #2c3e50;
+  }
+
+  .member-email {
+    color: #7f8c8d;
+    font-size: 0.85rem;
+    margin: 0;
+  }
+
+  .member-department {
+    background-color: #e3f2fd;
+    color: #1976d2;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-left: 20px;
+}
+@media (max-width: 991.98px) {
+  .members-section{
+      width: 95%;
+  }
+}

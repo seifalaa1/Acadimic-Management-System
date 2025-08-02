@@ -1,0 +1,220 @@
+<!--
+
+<div class="task-section">
+  <div *ngFor="let item of assignments; let i = index">
+    <div class="card assignment-card mb-3">
+      <div class="card-body">
+        <div class="assignment-header d-flex justify-between align-items-start">
+          <div>
+            <h5 class="card-title">Task {{ i + 1 }}: {{ item.title }}</h5>
+            <p class="text-muted">Deadline: {{item.date | date:'medium'}}</p>
+          </div>
+          <div class="edit-icon position-relative" (click)="showMenu($event)">
+            <i class="fa-solid fa-list fs-5"></i>
+            <div class="menu position-absolute">
+              <h6 class="mb-2" (click)="editAssignment(i)" data-bs-toggle="modal" data-bs-target="#editAssignmentModal">
+                <i class="fa-solid fa-pen-to-square"></i> Edit
+              </h6>
+              <h6 (click)="deleteAssignment(i)">
+                <i class="fa-solid fa-trash"></i> Delete
+              </h6>
+            </div>
+          </div>
+        </div>
+
+        <p class="card-text">{{ item.description }}</p>
+
+        <div class="btn btn-primary" routerLink="/professor/assignmentDashboard">View Details</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<button class="btn add-btn" data-bs-toggle="modal" data-bs-target="#addAssignmentModal">
+  <i class="fa-solid fa-plus"></i>
+</button>
+
+
+<div class="modal fade" id="editAssignmentModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5">Edit Assignment</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label class="col-form-label">Title</label>
+            <input class="form-control" [(ngModel)]="editedAssignment.title" name="title">
+          </div>
+          <div class="mb-3">
+            <label class="col-form-label">DeadLine</label>
+            <input type="datetime-local" class="form-control" [(ngModel)]="editedAssignment.date" name="date">
+          </div>
+          <div class="mb-3">
+            <label class="col-form-label">Description</label>
+            <textarea class="form-control" [(ngModel)]="editedAssignment.description" name="desc"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary" (click)="updateAssignment()" data-bs-dismiss="modal">Update</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="addAssignmentModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5">Add Assignment</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="form">
+          <div class="mb-3">
+            <label class="col-form-label">Title</label>
+            <input class="form-control" formControlName="title" [(ngModel)]="newAssignment.title" name="title">
+            <div class="alert alert-danger" *ngIf="getTitle.invalid && isSubmitted ">
+              <div *ngIf="getTitle.errors?.['required']">Title Is Required</div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="col-form-label">DeadLine</label>
+            <input type="datetime-local" formControlName="date" class="form-control" [(ngModel)]="newAssignment.date" name="date">
+            <div class="alert alert-danger" *ngIf="getDate.invalid && isSubmitted ">
+              <div *ngIf="getDate.errors?.['required']">Date Is Required</div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="col-form-label">Description</label>
+            <textarea class="form-control" formControlName="description" [(ngModel)]="newAssignment.description" name="desc"></textarea>
+            <div class="alert alert-danger" *ngIf="getDesc.invalid && isSubmitted">
+              <div *ngIf="getDesc.errors?.['required']">Description Is Required</div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-danger" id="btnn" (click)="addAssignment() " data-bs-dismiss="">Add</button>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+
+<div class="task-section">
+  <div *ngFor="let item of assignments; let i = index">
+    <div class="card assignment-card mb-3">
+      <div class="card-body">
+        <div class="assignment-header d-flex justify-between align-items-start">
+          <div>
+            <h5 class="card-title">Task {{ i + 1 }}: {{ item.title }}</h5>
+            <p class="text-muted">Deadline: {{item.dueDate | date:'medium'}}</p>
+          </div>
+          <div class="edit-icon position-relative" (click)="showMenu($event)">
+            <i class="fa-solid fa-list fs-5"></i>
+            <div class="menu position-absolute">
+              <h6 class="mb-2" (click)="openEditModal(i)" data-bs-toggle="modal" data-bs-target="#editAssignmentModal">
+                <i class="fa-solid fa-pen-to-square"></i> Edit
+              </h6>
+              <h6 (click)="deleteAssignment(i)">
+                <i class="fa-solid fa-trash"></i> Delete
+              </h6>
+            </div>
+          </div>
+        </div>
+
+        <p class="card-text">{{ item.description }}</p>
+
+        <div class="btn btn-primary" [routerLink]="['/professor/assignment',item._id,'dashboard']">View Details</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<button class="btn add-btn" data-bs-toggle="modal" data-bs-target="#addAssignmentModal">
+  <i class="fa-solid fa-plus"></i>
+</button>
+
+
+<div class="modal fade" id="editAssignmentModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5">Edit Assignment</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label class="col-form-label">Title</label>
+            <input class="form-control" [(ngModel)]="editedAssignment.title" name="title">
+          </div>
+          <div class="mb-3">
+            <label class="col-form-label">DeadLine</label>
+            <input type="datetime-local" class="form-control" [min]="minDateTime" [(ngModel)]="editedAssignment.dueDate"  name="date">
+          </div>
+          <div class="mb-3">
+            <label class="col-form-label">Description</label>
+            <textarea class="form-control" [(ngModel)]="editedAssignment.description"  name="desc"></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary" (click)="updateAssignment()" data-bs-dismiss="modal">Update</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="addAssignmentModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5">Add Assignment</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="form">
+          <div class="mb-3">
+            <label class="col-form-label">Title</label>
+            <input class="form-control" formControlName="title" [(ngModel)]="newAssignment.title" name="title">
+            <div class="alert alert-danger" *ngIf="getTitle.invalid && isSubmitted ">
+              <div *ngIf="getTitle.errors?.['required']">Title Is Required</div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="col-form-label">DeadLine</label>
+            <input type="datetime-local" formControlName="date" [min]="minDateTime" class="form-control" [(ngModel)]="newAssignment.date" name="date">
+            <div class="alert alert-danger" *ngIf="getDate.invalid && isSubmitted ">
+              <div *ngIf="getDate.errors?.['required']">Date Is Required</div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="col-form-label">Description</label>
+            <textarea class="form-control" formControlName="description" [(ngModel)]="newAssignment.description" name="desc"></textarea>
+            <div class="alert alert-danger" *ngIf="getDesc.invalid && isSubmitted">
+              <div *ngIf="getDesc.errors?.['required']">Description Is Required</div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-danger" id="btnn" (click)="addAssignment() " data-bs-dismiss="">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+

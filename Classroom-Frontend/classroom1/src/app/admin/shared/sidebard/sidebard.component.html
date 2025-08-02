@@ -1,0 +1,23 @@
+<button class="menu-toggle" (click)="toggleSidebar()" *ngIf="!sidebarVisible">☰</button>
+
+<div class="sidebar" [ngClass]="{ 'active': sidebarVisible }">
+  <button class="close-sidebar" (click)="toggleSidebar()">×</button>
+
+  <div class="sidebar-header">
+    <div class="sidebar-title">Admin</div>
+  </div>
+
+  <ul class="sidebar-menu">
+    <li><a routerLink="/admin/rooms">Rooms</a></li>
+    <li><a routerLink="/admin">Add Users</a></li>
+    <li><a routerLink="/admin/users">Users</a></li>
+    <li><a routerLink="/admin/course">Courses</a></li>
+  </ul>
+
+  <div class="sidebar-footer">
+    <button class="btn logout-btn">
+      <span class="logout-icon">→</span>
+      Log Out
+    </button>
+  </div>
+</div>

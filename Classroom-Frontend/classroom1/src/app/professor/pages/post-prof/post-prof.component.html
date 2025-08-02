@@ -1,0 +1,115 @@
+<div class="posts-container">
+  <div class="post" *ngFor="let post of posts; let i = index">
+    <div class="post-header">
+      <div class="post-details d-flex justify-between">
+        <img src="user icon.jpg" class="rounded-circle mr-3" alt="User">
+        <div>
+          <h6 class="">Dr. {{ post.author.firstname }} {{ post.author.lastname }}</h6>
+          <small class="post-time">{{ post.createdAt | date: 'short' }}</small>
+        </div>
+      </div>
+      <div class="edit-icon" (click)="showMenu($event)">
+        <i class="fa-solid fa-list fs-5"></i>
+        <div class="menu">
+          <h6 class="mb-4" (click)="editPost(i)" data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@mdo">
+            <i class="fa-solid fa-pen-to-square"></i> Edit
+          </h6>
+          <h6 (click)="deletePost(i)">
+            <i class="fa-solid fa-trash"></i> Delete
+          </h6>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p>{{ post.content }}</p>
+    </div>
+
+    <div class="comments-list" *ngIf="comments[post._id]">
+      <div *ngFor="let comment of comments[post._id]" class="comment bg-light p-2 my-1 rounded">
+        <strong>{{ comment.author?.firstname }} {{ comment.author?.lastname }}</strong>:
+        <span>{{ comment.content }}</span>
+        <br>
+        <small class="text-muted">{{ comment.createdAt | date: 'short' }}</small>
+      </div>
+    </div>
+
+    <div class="comment-input mt-2">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Add a comment..."
+        [(ngModel)]="commentInputs[post._id]"
+        (keydown.enter)="submitComment(post._id)"
+      />
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Edit Post</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="form">
+          <div class="mb-3">
+            <label for="message-text" class="col-form-label">Post</label>
+            <textarea
+              class="form-control"
+              formControlName="description"
+              id="message-text"
+              name="newDescription"
+            ></textarea>
+            <div class="alert alert-danger" *ngIf="desc.invalid && isSubmitted">
+              <div *ngIf="desc.errors?.['required']">Description Is Required</div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" (click)="updatePost()" data-bs-dismiss="modal">
+          Update
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="btn add-btn" data-bs-toggle="modal" data-bs-target="#exampleModal1" data-bs-whatever="@mdo">
+  <i class="fa-solid fa-plus"></i>
+</button>
+
+<div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Create Post</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="form">
+          <div class="mb-3">
+            <label for="message-text" class="col-form-label">Post</label>
+            <textarea
+              class="form-control"
+              formControlName="description"
+              id="message-text"
+              name="newDescription"
+            ></textarea>
+            <div class="alert alert-danger" *ngIf="desc.invalid && isSubmitted">
+              <div *ngIf="desc.errors?.['required']">Description Is Required</div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" (click)="addPost()">Create Post</button>
+      </div>
+    </div>
+  </div>
+</div>

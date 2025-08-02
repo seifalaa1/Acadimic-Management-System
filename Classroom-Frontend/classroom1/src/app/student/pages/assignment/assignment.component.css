@@ -1,0 +1,58 @@
+:host{
+background-color: #f8fbfe;
+display: block;
+height: 200vh;
+}
+.assignment-card {
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+
+  }
+.submitted-card {
+  background-color: #e6ffe6;
+  border: 2px solid #28a745;
+}
+.late-card {
+  background-color: #ffe6e6;
+  border: 2px solid #dc3545;
+}
+
+  .assignment-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+
+  .assignment-header {
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+  }
+
+  .submit-btn {
+    background-color: #20c997;
+    border: none;
+    padding: 8px 20px;
+    font-size: 1rem;
+    margin-top: 15px;
+    float: right;
+  }
+
+  .submit-btn:hover {
+    background-color: #17a179;
+  }
+
+.task-section{
+    position: absolute;
+    left: 2%;
+    width: 70%;
+    margin-top: 4%;
+}
+
+@media (max-width: 991.98px) {
+    .task-section{
+        width: 95%;
+    }
+}

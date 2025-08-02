@@ -1,0 +1,28 @@
+<div class="container mt-4 col-8">
+  <h2 class="mb-3 text-white">Rooms Management </h2>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border" role="status"></div>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-4 col-md-6  col-12  mb-4" *ngFor="let room of rooms">
+      <div class="card shadow rounded-4 h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ room.name }}</h5>
+          <p class="card-text ">
+            Term : {{ room.term }}<br>
+            Year : {{ room.course.year }}<br>
+            Code : {{ room.code }}<br>
+            Students : {{ room.students.length }}<br>
+            Professor : Dr. {{ room.professor?.firstname }} {{ room.professor?.lastname }}
+          </p>
+          <button class="btn btn-danger" (click)="deleteRoom(room._id)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && rooms.length === 0" class="alert alert-info text-center">
+    No available rooms
+  </div>

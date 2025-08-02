@@ -1,0 +1,59 @@
+
+<app-spline></app-spline>
+<button class="btn btn-outline-white d-lg-none m-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-controls="sidebarOffcanvas"
+style="position: fixed; z-index: 1050;">
+<i class="bi bi-list" style="font-size: 1.8rem;"></i>
+</button>
+
+<div class="container-fluid mt-5" >
+<div class="row d-flex">
+
+    <div class="col-lg-3  z">
+        <div class="offcanvas-lg offcanvas-start sidebar " tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasLabel">
+            <div class="offcanvas-header d-lg-none">
+                <h5 class="offcanvas-title" id="sidebarOffcanvasLabel">Profile</h5>
+                <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body d-flex flex-column justify-content-center">
+                <div >
+            <img src="user icon.jpg" alt="User Icon" class="img-fluid rounded-circle mb-4" style="width: 80px; height: 80px; margin-left: 30px;">
+            <h5>{{user?.firstname}} {{user.lastname}}</h5>
+            <p>Department : {{user?.dep}}</p>
+            <p>ID: {{user?.code}}</p>
+        </div>
+        <div>
+            <ul class="list-unstyled">
+                <li><a href="#" class="text-white"><i class="bi bi-box-arrow-right"></i>Log Out</a></li>
+            </ul>
+        </div>
+    </div>
+    </div>
+    </div>
+
+
+        <div class="col-lg-9 col-12 mt-md-5 ">
+            <div class="row mt-5">
+                <div class="col-md-4 col-6" *ngFor="let room of rooms">
+                    <div class="card py-3 course-card" >
+                        <div class="card-body text-center">
+                            <div class="text-left">
+                                <h5 class="">{{room.name}}</h5>
+                                <p class="">Dr.{{room.professor?.firstname +' '+room.professor?.lastname}}</p>
+                            </div>
+                            <div *ngIf="room.joined">
+                              <a class="btn btn-success1" [routerLink]="[`room/${room._id}/posts`]" (click)="enterRoom(room._id)">Enter</a>
+                            </div>
+                            <div *ngIf="!room.joined && room.requested">
+                              <button class="btn btn-secondary" disabled>Pending</button>
+                            </div>
+                            <div *ngIf="!room.joined && !room.requested">
+                              <button class="btn btn-success" (click)="joinRoom(room._id)">Join</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

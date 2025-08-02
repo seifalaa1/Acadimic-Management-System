@@ -1,0 +1,98 @@
+<div class="container my-5 head">
+  <div class="card card-custom p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+      <div>
+        <div class="header-title">Users Management</div>
+        <div class="active-members">Manage all users here</div>
+      </div>
+
+      <input
+        type="text"
+        class="form-control flex-grow-1 flex-sm-grow-0"
+        placeholder="Search"
+        style="max-width: 300px;"
+        [(ngModel)]="searchText"
+      />
+
+      <select
+        class="form-select flex-grow-1 flex-sm-grow-0"
+        style="max-width: 200px;"
+        [(ngModel)]="sortOrder"
+      >
+        <option value="newest">Sort by : Newest</option>
+        <option value="oldest">Oldest</option>
+      </select>
+    </div>
+
+    <div *ngIf="loading" class="text-center my-5">
+      <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+    <div *ngIf="!loading" class="table-responsive">
+      <table class="table align-middle table-striped table-hover">
+        <thead>
+          <tr>
+            <th class="p-3 text-center">First Name</th>
+            <th class="p-3 text-center">Last Name</th>
+            <th class="p-3 text-center">Email</th>
+            <th class="p-3 text-center">Role</th>
+            <th class="p-3 text-center d-none d-md-table-cell">Department</th>
+            <th class="p-3 text-center d-none d-md-table-cell">Year</th>
+            <th class="p-3 text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of filteredUsers">
+            <ng-container *ngIf="editingUser && editingUser._id === user._id; else viewMode">
+              <td class="p-2 text-center">
+                <input type="text" [(ngModel)]="updatedUserData.firstname" class="form-control" />
+              </td>
+              <td class="p-2 text-center">
+                <input type="text" [(ngModel)]="updatedUserData.lastname" class="form-control" />
+              </td>
+              <td class="p-2 text-center">
+                <input type="email" [(ngModel)]="updatedUserData.email" class="form-control" />
+              </td>
+              <td class="p-2 text-center">
+                <select [(ngModel)]="updatedUserData.role" class="form-select">
+                  <option value="student">Student</option>
+                  <option value="professor">Professor</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </td>
+              <td class="p-2 text-center d-none d-md-table-cell">
+                <input type="text" [(ngModel)]="updatedUserData.dep" class="form-control" />
+              </td>
+              <td class="p-2 text-center d-none d-md-table-cell">
+                <input type="text" [(ngModel)]="updatedUserData.year" class="form-control" />
+              </td>
+              <td class="p-2 text-center">
+                <button class="btn btn-success btn-sm me-2" (click)="saveChanges()">Save</button>
+                <button class="btn btn-secondary btn-sm" (click)="cancelEdit()">Cancel</button>
+              </td>
+            </ng-container>
+
+            <ng-template #viewMode>
+              <td class="p-3 text-center">{{ user.firstname }}</td>
+              <td class="p-3 text-center">{{ user.lastname }}</td>
+              <td class="p-3 text-center">{{ user.email }}</td>
+              <td class="p-3 text-center text-capitalize">{{ user.role }}</td>
+              <td class="p-3 text-center d-none d-md-table-cell">{{ user.dep || '-' }}</td>
+              <td class="p-3 text-center d-none d-md-table-cell">{{ user.year || '-' }}</td>
+              <td class="p-3 text-center">
+                <button class="btn btn-primary btn-sm me-2" (click)="startEdit(user)">Edit</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteUser(user._id)">Delete</button>
+              </td>
+            </ng-template>
+          </tr>
+
+          <tr *ngIf="users.length === 0 && !loading">
+            <td colspan="7" class="text-center text-muted p-4">No users found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

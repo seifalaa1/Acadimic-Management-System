@@ -1,0 +1,87 @@
+spline-viewer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+}
+
+.x {
+    position: relative;
+    z-index: 2;
+}
+.btn-success1{
+  background: #c7e6fa;
+}
+.z{
+    z-index: 111111111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sidebar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background-color: #00000071;
+    color: #fff;
+    padding: 40px;
+    height: 80vh;
+    border-radius: 50px;
+    margin: 20px;
+    border: 1px solid #37eeb7a8;
+    z-index: 1051;
+}
+.course-card {
+    border: 1px solid #37eeb7a8;
+    border-radius: 20px;
+    text-align: center;
+    margin-top: 8%;
+    background-color: #0707078f;
+    color: #ffffff;
+}
+
+.btn-custom {
+    background-color: #37eeb7a8;
+    color: #fff;
+    border-radius: 50px;
+    width: 150px;
+}
+.btn-custom:hover{
+    background-color: rgba(71, 71, 71, 0.603);
+    color: #37eeb7a8;
+}
+
+@media only screen and (max-width: 991px) {
+    .sidebar {
+        margin: 0 !important;
+        border-radius: 0 !important;
+        height: 100%;
+    }
+}
+
+spline-viewer > div[style*="position: absolute"] {
+    display: none !important;
+  }
+@media (min-width: 992px) {
+    .offcanvas-lg {
+      position: static !important;
+      transform: none !important;
+      visibility: visible !important;
+      display: block !important;
+      background-color: #00000071 !important;
+    }
+
+    .offcanvas-lg .offcanvas-header {
+      display: none !important;
+    }
+
+    #sidebarOffcanvas {
+      transform: none !important;
+      visibility: visible !important;
+      display: block !important;
+    }
+  }
+

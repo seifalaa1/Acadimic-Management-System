@@ -1,0 +1,42 @@
+<div class="admin-card">
+  <h3 class="card-title">Create Course</h3>
+
+  <form [formGroup]="courseForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <div class="col-md-6">
+        <label class="form-label">Course Name <span class="text-danger">*</span></label>
+        <input type="text" formControlName="name" class="form-control" placeholder="Enter course name" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Department <span class="text-danger">*</span></label>
+        <input type="text" formControlName="dep" class="form-control" placeholder="Enter department" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <label class="form-label">Year <span class="text-danger">*</span></label>
+        <input type="number" formControlName="year" class="form-control" placeholder="Enter year" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Term <span class="text-danger">*</span></label>
+        <select formControlName="term" class="form-control">
+          <option value="" disabled>Select Term</option>
+          <option value="first">First</option>
+          <option value="second">Second</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <label class="form-label">Professor Username <span class="text-danger">*</span></label>
+        <input type="text" formControlName="professorUsername" class="form-control" placeholder="Enter professor username" />
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit">Create Course</button>
+  </form>
+
+  <div *ngIf="message" class="text-success mt-3">{{ message }}</div>
+</div>

@@ -1,0 +1,42 @@
+<nav class="navbar navbar-top navbar-expand-lg bg-body-tertiary">
+    <div class="container">
+    <a class="navbar-brand" >Computer Science</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarOffcanvasLg" aria-controls="navbarOffcanvasLg" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="offcanvas  offcanvas-end custom-width sidebar-links" tabindex="-1" id="navbarOffcanvasLg" aria-labelledby="navbarOffcanvasLgLabel">
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="navbarOffcanvasLgLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+        <ul class="navbar-nav justify-content-end p-lg-0 p-sm-4">
+          <li class="nav-item"><a  class="nav-link" [routerLink]="['/professor/room',roomId,'posts']">Posts</a></li>
+          <li class="nav-item"><a class="nav-link" [routerLink]="['/professor/room', roomId, 'assignments']">Assignments</a></li>
+          <li class="nav-item"><a  class="nav-link" [routerLink]="['/professor/room',roomId,'members']">Members</a></li>
+          <li class="nav-item"><a  class="nav-link" [routerLink]="['/professor/room',roomId,'requests']">Student Requests</a></li>
+        </ul>
+        <div class="courses-section in d-block d-lg-none">
+          <h3>My Courses</h3>
+
+          <div class="course-item" *ngFor="let room of rooms">
+            <div class="course-name" [routerLink]="['/professor/room', room._id, 'posts']" (click)="enterRoom(room._id)">{{room.name}}</div>
+          </div>
+        </div>
+    </div>
+    </div>
+  </nav>
+
+
+<div class="row">
+
+  <div class="col-12 col-lg-3" >
+    <div class="courses-section d-lg-block d-none">
+      <h3>My rooms</h3>
+
+      <div class="course-item" *ngFor="let room of rooms">
+        <div class="course-name" [routerLink]="['room',room._id,'posts']" (click)="enterRoom(room._id)"> {{room.name}}</div>
+      </div>
+    </div>
+  </div>
+
+</div>

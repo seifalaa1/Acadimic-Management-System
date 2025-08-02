@@ -1,0 +1,84 @@
+:host{
+  background-color: #f8fbfe;
+display: block;
+height: 200vh;
+}
+.post {
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-left: 4px solid #2980b9;
+    position: relative;
+  }
+
+  .post:after {
+    content: '';
+    position: absolute;
+    left: 20px;
+    bottom: -10px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid white;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+  }
+
+  .post-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .post-header img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    margin-right: 10px;
+  }
+
+  .post-time {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 0.75rem;
+    color: #6c757d;
+  }
+
+
+  .comment-input input {
+    border-radius: 20px;
+  }
+  .posts-container {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    position: absolute;
+    left: 2%;
+    width: 70%;
+    margin-top: 4%;
+  }
+
+  @media (max-width: 991.98px) {
+    .posts-container{
+        width: 95%;
+    }
+}
+
+/* post.component.css */
+.card {
+  border-radius: 1rem;
+  background-color: #ffffff;
+}
+
+.comment-input input {
+  border-radius: 0.5rem;
+}
+
+.bg-light {
+  background-color: #f8f9fa !important;
+}

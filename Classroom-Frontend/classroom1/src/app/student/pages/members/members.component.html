@@ -1,0 +1,14 @@
+<div class="container-fluid">
+  <div class="members-section p-3">
+    <h3>Room Members</h3>
+    <input type="text" class="form-control search-bar" placeholder="Search members..." [(ngModel)]="inputValue" />
+    <div class="members-list">
+      <div class="member-item" *ngFor="let item of searchMember(); let i=index">
+        <div class="member-info">
+          <h4 class="member-name">{{item.name}} <span class="member-department">{{item.dept}}</span></h4>
+          <p class="member-email">{{item.email}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

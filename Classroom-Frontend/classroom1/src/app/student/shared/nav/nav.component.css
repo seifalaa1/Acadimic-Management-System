@@ -1,0 +1,109 @@
+.navbar-top {
+    background-color: #2980b9; 
+    padding: 12px 25px;
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .courses-section {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    position: absolute;
+    right: 2%;
+    margin-top: 4%;
+    width: 23%;
+  }
+  .in{
+    position: sticky;
+    left: 2%;
+    margin-top: 4%;
+    width: 100%;
+  }
+  
+
+
+  .courses-section h3 {
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: #2c3e50;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+  }
+
+  .course-item {
+    background-color: #f8f9fa;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border: none;
+    font-size: 0.92rem;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .course-item:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, #3498db, #2ecc71);
+  }
+
+  .course-name {
+    font-weight: 500;
+    color: #2c3e50;
+  }
+
+  .course-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    background-color: #ffffff;
+  }
+  .custom-width{
+    width: 35vw !important;
+  }
+
+@media (max-width: 991.98px) {
+  .offcanvas{
+    background-color: #e8f4fc;
+    overflow-y: auto;
+  }
+.offcanvas .nav-link {
+  color: #333;
+  padding: 0.75rem 1rem;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.offcanvas .nav-link:hover {
+  background-color: #f8fbfe;
+  color: #2c3e50;
+}
+.courses-section {
+    background-color: transparent;
+    border-radius: 12px;
+    padding: 20px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+  .courses-section h3{
+    text-align: left;
+    padding-left: 20px;
+  }
+}
